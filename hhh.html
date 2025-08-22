@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChainGuards - Asset Recovery Agency</title>
+  <meta name="description" content="ChainGuards: discreet crypto asset recovery using blockchain forensics and global security partnerships." />
+  <style>
+    /* Reset & Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0e1218;
+      --bg-2: #141821;
+      --panel: #1a1f2a;
+      --panel-2: #161c26;
+      --brand: #00c1de;
+      --brand-hover: #019bb1;
+      --text: #e0e5ec;
+      --muted: #9ca3af;
+      --nav: #0f172a;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header / Nav */
+    header.navbar {
+      background-color: var(--nav);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background-color .25s ease, box-shadow .25s ease;
+    }
+    header.navbar.scrolled {
+      background-color: #0b1223;
+      box-shadow: 0 6px 18px rgba(0,0,0,.35);
+    }
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+    .nav-links a {
+      margin-left: 2rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(to right, #001219, #002736);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      letter-spacing: .4px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      opacity: .95;
+    }
+    .btn, .btndonate {
+      background: var(--brand);
+      color: var(--bg);
+      padding: 0.8rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 700;
+      border: none;
+      display: inline-block;
+      transition: background .25s ease, transform .15s ease;
+    }
+    .btn:hover, .btndonate:hover { background: var(--brand-hover); }
+    .btn:active, .btndonate:active { transform: translateY(1px); }
+
+    /* Sections */
+    main section {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid var(--brand);
+      display: inline-block;
+      padding-bottom: .3rem;
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-top: 2rem;
+    }
+    .card {
+      background: var(--panel);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.25);
+    }
+
+    /* Process Steps */
+    .steps {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 1rem;
+    }
+    .steps li {
+      margin-bottom: 1rem;
+      background: var(--panel-2);
+      padding: 1rem;
+      border-left: 4px solid var(--brand);
+      border-radius: 6px;
+    }
+
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    label {
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: .25rem;
+    }
+    input, textarea {
+      background: #1a1f28;
+      color: var(--text);
+      border: 1px solid #243042;
+      padding: 1rem;
+      border-radius: 6px;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(0,193,222,.15);
+    }
+    button[type="submit"] {
+      background: var(--brand);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 0.9rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .25s ease, transform .15s ease;
+    }
+    button[type="submit"]:hover { background: var(--brand-hover); }
+    button[type="submit"]:active { transform: translateY(1px); }
+
+    .note {
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      color: var(--muted);
+    }
+    .hint {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: .25rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg-2);
+      font-size: 0.9rem;
+      color: #8e949e;
+    }
+
+    /* Fade-in animation (observer) */
+    .will-fade { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+    .will-fade.fade-in { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #0d1a26;
+        position: absolute;
+        right: 0;
+        top: 60px;
+        width: 100%;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid #1f2a3a;
+      }
+      .nav-links a {
+        margin: .5rem 0;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">ChainGuards</div>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#team">Who We Are</a>
+      <a href="#process">How We Operate</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">☰</button>
+  </header>
+
+  <section class="hero">
+    <h1>Recovering Crypto, Discreetly.</h1>
+    <p>ChainGuards operates with elite blockchain forensics and security alliances to recover lost or stolen digital assets.</p>
+    <a href="#contact" class="btn">Start Your Case</a>
+  </section>
+
+  <main>
+    <section id="about">
+      <h2>About Us</h2>
+      <p>ChainGuards is a confidential crypto recovery agency that partners with global law enforcement and cybersecurity firms. Our mission is simple: to help individuals and organizations reclaim what’s rightfully theirs in the digital space.</p>
+    </section>
+
+    <section id="team">
+      <h2>Who We Are</h2>
+      <div class="team-grid">
+        <div class="card">
+          <h3>Lead Analyst</h3>
+          <p>10+ years in cyber forensics and blockchain intelligence.</p>
+        </div>
+        <div class="card">
+          <h3>Legal Coordinator</h3>
+          <p>Ex-security agency legal advisor with international crypto litigation experience.</p>
+        </div>
+        <div class="card">
+          <h3>Operations Strategist</h3>
+          <p>Background in financial crime investigations and asset recovery operations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2>How We Operate</h2>
+      <ul class="steps">
+        <li><strong>1. Encrypted Case Submission</strong> – Secure intake via this site.</li>
+        <li><strong>2. Intelligence Analysis</strong> – On-chain tracking and forensic review.</li>
+        <li><strong>3. Global Coordination</strong> – Legal and tactical support from verified partners.</li>
+        <li><strong>4. Asset Recovery</strong> – Real-world and digital operations initiated.</li>
+        <li><strong>5. Secure Asset Return</strong> – Final resolution delivered discreetly.</li>
+      </ul>
+    </section>
+
+    <section id="donate">
+      <h2>Support Our Mission</h2>
+      <p>Your contribution helps us expand investigations and assist more victims.</p>
+      <p>
+        <a
+          class="btndonate"
+          href="mailto:security@chainguards.org?subject=Request%20to%20Donate&body=Hi%20ChainGuards%2C%0A%0AI%27d%20like%20to%20donate.%20Please%20send%20details.%0A%0AName%3A%0AAmount%3A%0APreference%20(Bank%2FCrypto%2FCard)%3A%0A"
+          rel="nofollow"
+        >Request to donate</a>
+      </p>
+      <small>If the button doesn’t open your email app, write us at <a href="mailto:security@chainguards.org">security@chainguards.org</a>.</small>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form id="contactForm" action="/api/contact" method="POST" enctype="multipart/form-data">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Your secure email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="details">Case details</label>
+          <textarea id="details" name="details" rows="5" placeholder="Describe your case (Do NOT include private keys)" required></textarea>
+        </div>
+
+        <!-- Image uploads -->
+        <div class="field">
+          <div style="display:flex;align-items:center;gap:.5rem">
+            <label for="evidenceImages" style="margin:0">Upload images</label>
+            <small style="opacity:.85;border:1px solid #2a3648;padding:2px 6px;border-radius:6px">for more evidence</small>
+          </div>
+          <input
+            id="evidenceImages"
+            name="evidenceImages"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            multiple
+            required
+            aria-describedby="evidenceHelp"
+          />
+          <div id="evidenceHelp" class="hint">Add 1–6 images (PNG/JPG/WebP), each ≤ 5MB.</div>
+        </div>
+
+        <button type="submit">Submit Securely</button>
+      </form>
+      <p class="note">Your privacy is protected. No sensitive credentials are ever requested.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ChainGuards. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Helper: toggle mobile menu
+    function toggleMenu() {
+      const navLinks = document.getElementById("navLinks");
+      if (!navLinks) return;
+      const isOpen = navLinks.classList.toggle("show");
+      const btn = document.getElementById("hamburger");
+      if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    // 1) Hamburger click
+    document.getElementById("hamburger")?.addEventListener("click", toggleMenu);
+
+    // 2) Smooth scrolling for on-page anchors + close mobile menu
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        const targetSel = this.getAttribute("href");
+        if (!targetSel || targetSel === "#") return;
+        const target = document.querySelector(targetSel);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        document.getElementById("navLinks")?.classList.remove("show");
+        document.getElementById("hamburger")?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // 3) Sticky header effect on scroll
+    window.addEventListener("scroll", () => {
+      const header = document.querySelector(".navbar");
+      if (header) header.classList.toggle("scrolled", window.scrollY > 10);
+    });
+
+    // 4) Intersection Observer for fade-in animation
+    const sections = document.querySelectorAll("section");
+    sections.forEach(s => s.classList.add("will-fade"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("fade-in");
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(section => observer.observe(section));
+
+    // 5) Contact Form Validation
+    document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const form = e.target;
+      const nameValue = form.querySelector("#name").value.trim();
+      const emailValue = form.querySelector("#email").value.trim();
+      const detailsValue = form.querySelector("#details").value.trim();
+      const files = form.querySelector("#evidenceImages").files;
+
+      // Basic field validation
+      if (!nameValue || !emailValue || !detailsValue) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      // Basic email check (lightweight)
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue);
+      if (!emailOk) {
+        alert("Please enter a valid email address!");
+        return;
+      }
+
+      // File validation
+      const MAX_FILES = 6;
+      const MAX_FILE_MB = 5;
+      if (!files || files.length === 0) {
+        alert("Please upload at least one image.");
+        return;
+      }
+      if (files.length > MAX_FILES) {
+        alert(`You can upload up to ${MAX_FILES} files only.`);
+        return;
+      }
+      for (const file of files) {
+        if (file.size / (1024 * 1024) > MAX_FILE_MB) {
+          alert(`Each file must be smaller than ${MAX_FILE_MB} MB.`);
+          return;
+        }
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+          alert("Only PNG, JPG, or WebP images are allowed.");
+          return;
+        }
+      }
+
+      // If all validations pass
+      alert("Your request has been submitted successfully. We'll contact you soon!");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
